@@ -4,6 +4,7 @@ Reference snapshot of what is set up on the main machine. Built-in Claude Code s
 
 ## Skills from this repository
 
+- `orca-orchestrate` — delegate to real agents in Orca worktrees/terminals via the `orca` CLI; routing, launch/monitor/lifecycle playbook, and JSON gotchas over Orca's own orca-cli/orchestration skills.
 - `herdr-orchestrate` — run a fleet of coding subagents in herdr panes and worktrees, supervise them, deliver PRs.
 - `init-linear-tasks` — bind a repo to a Linear project and set up the Linear task workflow through Orca's Linear CLI.
 - `linear-task-done` — close out a Linear issue: read the linked PRs, post a completion comment, move it to In Review.
