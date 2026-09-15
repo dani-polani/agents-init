@@ -12,10 +12,13 @@ description: >-
 
 # Orca orchestration playbook
 
-When you run inside Orca (`TERM_PROGRAM=Orca` is set) and are asked to delegate or orchestrate,
-you drive **real agents in Orca worktrees and terminals** through the `orca` CLI. This is not the
-built-in Task/subagent tool, and a built-in subagent is never a substitute when Orca delegation was
-requested.
+When you run inside Orca (`TERM_PROGRAM=Orca` is set) and are asked to spread several tickets or
+tasks across agents, you drive **real agents in Orca worktrees and terminals** through the `orca`
+CLI, not the built-in Task/subagent tool.
+
+Built-in subagents stay yours to use within a single task — a piece of research, a debugging pass, a
+review, any sub-step — at your discretion. The distinction is what gets handed out: distributing
+standalone tickets or tasks is Orca orchestration; a subagent assisting you inside one task is not.
 
 This skill is the routing and gotchas layer. The full, version-matched command surface lives in the
 binary, not here:
