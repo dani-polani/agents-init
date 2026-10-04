@@ -77,6 +77,6 @@ Choose by whether the user wants the result back. No supervision ("hand this off
 
 ## Copywriting 
 
-When writing any **client-facing texts** (content pages, landing and other marketing pages, instructions, etc.) refer to @COPYRIGHT.md and strictly follow the rules from there. 
+When writing any **client-facing texts** (content pages, landing and other marketing pages, instructions, interface text, etc.) refer to @COPYRIGHT.md and strictly follow the rules from there. 
 
-This doesn't apply to the code, comments or internal docs. 
+This doesn't apply to code comments or internal docs. It does apply to interface strings written in code. 
