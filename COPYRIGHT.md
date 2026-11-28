@@ -13,9 +13,20 @@ When writing any **client-facing texts** (content pages, landing and other marke
 - Don't user filler phrases and rhetorical setups like "what if I told you...", "In today's fast-paced world...", "Here's what I mean:", "Think about it:", "And that's okay.", "At its core", "In today's [X]", "It's worth noting", "At the end of the day", "When it comes to", "In a world where", "The reality is", etc. 
 - Avoid unnecessary hedging and bothsidesism (false balance). Factual trade-off are ok. 
 - Avoid hype language like "What if I told you", "Have you ever heard", "Imagine this:", "Game-changer", "unlock the potential", etc. 
-- Avoid bolded lead-in labels (Word: then a sentence)
-- Avoid words that doesn't bring any factual meaning: "comprehensive," "robust," "crucial," "navigate," "utilize," "nuanced", etc. Replace them with evidence or drop completely. 
+- Avoid bolded lead-in labels that announce or dramatize what follows: "**Benefit:** lentils cost 5 instead of 10", "**Plot twist:** lentils got cheaper". Bold is for key terms that help the reader follow the structure, such as the name of each item in a set or a term where it is defined. Use it sparingly, and work the term into the sentence ("**Synthesis** is the number of parts in a word"). A full stop after a bold name will do; a colon after it is a lead-in label.
+- When a text describes several items of one kind (types, categories, grades, options, stages), put them in a list or a table. In prose, introduce the set first ("Languages fall into four types"), then give each item a short paragraph that starts with its name in bold.
+- Explain ideas in your own words, with a plain definition and an example. Cite the source of an idea once; quote only when the wording itself makes the idea clearer, and never string several fragments of quotes together. Give a date or the history of who said what only where it helps the reader understand.
+- Avoid words that doesn't bring any factual meaning: "comprehensive," "robust," "crucial," "navigate," "utilize," "nuanced", "delve", "tapestry", "realm", "myriad", "plethora", "multifaceted", "leverage", "harness", "seamless", "pivotal", "showcase", "foster", "underscore", "bolster", "intricate", "vibrant", "renowned", etc. Replace them with evidence or drop completely. 
 - Remove self-referential asides and meta-commentary like: "Hint:", "Plot twist:" / "Spoiler:", "You already know this, but", "Dressed up as", "The rest of this essay explains...", "Let me walk you through...", "In this section, we'll...", "As we'll see...", "I want to explore..."
+- Put an inserted phrase in parentheses, or rebuild the sentence, when it stands between a noun and the clause that refers to that noun. Otherwise the clause attaches to the wrong word. "She thanked the editors, the people who checked every figure, who had worked through the weekend" becomes "She thanked the editors (the people who checked every figure), who had worked through the weekend".
+- Don't inflate significance. "Marks a pivotal moment", "stands as a testament to", "reflects broader trends", "sets the stage for" and "underscores the importance of" claim weight instead of showing it. Say what happened or what changed.
+- Use "is" and "has" when that is what you mean. "Serves as", "stands as", "represents", "boasts", "features" and "offers" in place of a plain "is" or "has" read as padding: "The room serves as an office and boasts two desks" becomes "The room is an office with two desks".
+- Don't end a sentence with a participle phrase that only claims meaning: "..., highlighting", "..., underscoring", "..., reflecting", "..., contributing to", "..., showcasing". Delete it, or make it a sentence of its own that states the fact and where it comes from.
+- One concept, one word, through the whole text. Don't rotate synonyms to avoid repeating a word (client, customer and buyer for the same person). Repeating the clearest word is fine.
+- Name the source of a claim. Give "experts say", "studies show", "observers note" and "it is widely believed" a name and a place, or drop the claim.
+- Join sentences by their real connection, or not at all. "Moreover", "Furthermore", "Additionally", "That said" and "In conclusion" add nothing. Use "because", "so" or "but", or start the next thought directly.
+- Use "from X to Y" for real ranges on one scale: "from 10 to 40 people", "from March to June". When X and Y are not on one scale, list the items instead: "The course takes you from spreadsheets to the inner workings of databases" becomes "The course covers spreadsheets and databases".
+- Don't close a section or a text with a summary of what it just said, or with a generic upbeat line ("The future looks bright", "Only time will tell"). End on the last fact, or stop.
 
 
 ## Don't use business jargon and corporate language. 
@@ -55,6 +66,7 @@ These rules follow the common practice of UX writing: Microsoft Writing Style Gu
 - Add a hint only when without it the reader would make a mistake or miss a consequence: "Tasks move to the next column."
 - Don't explain how the system works inside unless the reader needs it to act.
 - Don't start a label, caption or tooltip with a pronoun: "Its…", "It…", "This…", "What this…". Name the thing, or drop the text.
+- An attestation checkbox (agreeing to terms, confirming the rights to a file) is the one place for the first person. Its label is the statement that becomes true once the box is ticked: "I agree to the terms of service". Leave out "I confirm that…", since ticking is the confirmation, and don't phrase it as an instruction ("Confirm that…").
 - Don't describe a thing in a roundabout way when it has a name: "Contact fields", not "What a contact may say about itself".
 - A tooltip on a button says what pressing it does. A tooltip on a status says what the status means, in a few words.
 - Instructions use the imperative. Use "you" when a sentence needs a subject: "Choose a folder to sync."
@@ -77,6 +89,7 @@ These rules follow the common practice of UX writing: Microsoft Writing Style Gu
 | This workspace starts with no members, so every task in it is assigned to nobody | No members yet. Tasks here can't be assigned. |
 | Its tasks join the next column, and what it links stops applying here. You see the whole list before anything goes. (hint on removing a column) | Tasks move to the next column. Labels on the column are removed. |
 | It carries everything the board it copies says up to today, and goes its own way after it. (description of a board copy) | Copies the board's tasks as they are now. |
+| Confirm that you accept the terms of service (label of a consent checkbox) | I agree to the terms of service |
 
 ## Limitations
 
