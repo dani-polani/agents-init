@@ -1,6 +1,6 @@
 # Rules for writing client-facing texts
 
-When writing any **client-facing texts** (content pages, landing and other marketing pages, instructions, interface text, etc.) strictly follow the rules bellow. Interface text has extra rules of its own: see [Interface text](#interface-text).
+When writing any **client-facing texts** (content pages, articles, landing and other marketing pages, instructions, etc.) strictly follow the rules below. Interface text follows only its own section, [Interface text](#interface-text): the prose rules before it don't apply to interface strings.
 
 - Trust readers. State facts directly. Skip softening, justification, hand-holding.
 - Avoid binary contrasts, negative listings, dramatic fragmentation. Don't ever use phrases like "This is not X, this is Y", "It's not about X, it's about Y", "It's not just X, it's Y", "not only X, but also Y", etc. 
@@ -51,7 +51,7 @@ Note: jargon of other domain fields can be used if it is clearly relevant for th
 
 ## Interface text
 
-Interface text is every string a user sees in the product: titles, headings, field labels, buttons, menu items, tooltips, hints, placeholders, empty states, dialogs, confirmations and errors. It counts as client-facing text even though it is written in code.
+Interface text is every string a user sees or hears in the product: titles, headings, field labels, buttons, menu items, tooltips, hints, placeholders, empty states, dialogs, confirmations, errors, statuses, and the names and announcements a screen reader speaks. It counts as client-facing text even though it is written in code. It follows the rules of this section only.
 
 Interface text names things and actions so the reader can act. It doesn't narrate the screen. Code comments and internal docs explain how things work, often as prose; that voice doesn't belong in the interface, and a string copied from a comment is almost always wrong there.
 
@@ -59,22 +59,26 @@ These rules follow the common practice of UX writing: Microsoft Writing Style Gu
 
 ### Rules
 
-- Titles, headings and field labels are nouns or noun phrases: "Members", "Contact fields", "Due date".
-- Buttons and menu items are a verb with its object: "Add member", "Remove column", "Save report".
+- Fields and sections are named with short nouns or noun phrases: "Members", "Contact fields", "Due date".
+- A heading over a task the user has to do can name that action: "Sign in to reply". The title of a confirmation can be the question: "Delete column?"
+- Buttons and menu items start with a verb. Add the object when the context doesn't make it clear: "Add member" in a toolbar with several kinds of items, "Add" under the list of members.
 - A confirmation button repeats the action it confirms ("Delete", "Remove column"), never "OK" or "Yes".
-- Don't caption what the screen already says. A save button saves, and a settings window holds settings. Remove such a caption; don't reword it.
+- Each verb keeps one meaning: Delete destroys data, Remove takes an item out of a list or detaches it, Discard drops unsaved edits. Say a removal with these verbs, never that a thing "leaves" or "goes".
+- Before a confirmation, say what will be lost, what stays and why other items are affected, in the words of the action: "Delete column "Review"? The 12 tasks in it move to "Done"."
+- Read a string together with the controls around it. Don't caption what the screen already says: a save button saves, and a settings window holds settings. Remove such a caption; don't reword it. Don't repeat a next step that a nearby button already names.
 - Add a hint only when without it the reader would make a mistake or miss a consequence: "Tasks move to the next column."
 - Don't explain how the system works inside unless the reader needs it to act.
-- Don't start a label, caption or tooltip with a pronoun: "Its…", "It…", "This…", "What this…". Name the thing, or drop the text.
-- An attestation checkbox (agreeing to terms, confirming the rights to a file) is the one place for the first person. Its label is the statement that becomes true once the box is ticked: "I agree to the terms of service". Leave out "I confirm that…", since ticking is the confirmation, and don't phrase it as an instruction ("Confirm that…").
-- Don't describe a thing in a roundabout way when it has a name: "Contact fields", not "What a contact may say about itself".
+- Name the thing instead of describing it: "Name", not "What the project is called"; "Contact fields", not "What a contact may say about itself". Don't start a label, caption or tooltip with "It", "Its", "This" or "What this".
+- Address the user as "you": "Choose a folder to sync." An attestation checkbox (agreeing to terms, confirming the rights to a file) speaks as "I": its label is the statement that becomes true once the box is ticked, "I agree to the terms of service". Leave out "I confirm that…", since ticking is the confirmation, and don't phrase it as an instruction ("Confirm that…"). A request the user makes speaks as "me": "Email me a code".
 - A tooltip on a button says what pressing it does. A tooltip on a status says what the status means, in a few words.
-- Instructions use the imperative. Use "you" when a sentence needs a subject: "Choose a folder to sync."
+- Instructions use the imperative.
 - Put the key word first. People scan an interface; they don't read it.
-- An error says what happened and what to do next.
-- An empty state says what goes here and how to start.
+- A status names what is happening in the user's terms: "Loading files…", "Saving…".
+- An error says what happened, whether the user's work was kept, and what they can do next, if anything: "Couldn't send the message. Your draft is still here. Try again."
+- An empty state says what goes here. Say how to start unless a button next to it already does: "No members yet." beside "Add member".
 - One concept, one word, on every screen, in the docs and in exports. Don't switch between synonyms (project and workspace, folder and directory).
 - Use sentence case for every label, title and button.
+- Don't use em dash. Use a period, a colon or parentheses.
 
 ### Examples
 
@@ -90,6 +94,11 @@ These rules follow the common practice of UX writing: Microsoft Writing Style Gu
 | Its tasks join the next column, and what it links stops applying here. You see the whole list before anything goes. (hint on removing a column) | Tasks move to the next column. Labels on the column are removed. |
 | It carries everything the board it copies says up to today, and goes its own way after it. (description of a board copy) | Copies the board's tasks as they are now. |
 | Confirm that you accept the terms of service (label of a consent checkbox) | I agree to the terms of service |
+| Files made by you, or licensed for sharing (label of a rights checkbox) | I made these files or have the right to share them |
+| What it's called (label of a name field) | Name |
+| Reading what the import did… (status while results load) | Loading import results… |
+| The task will leave the column. (confirmation text) | The task will be removed from the column. |
+| Couldn't save. (error after a failed save) | Couldn't save the task. Your changes are still here. Try again. |
 
 ## Limitations
 
