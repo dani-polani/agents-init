@@ -24,15 +24,26 @@ download() {
   fi
 }
 
-download AGENTS.md
-download CLAUDE.md
-download COPYRIGHT.md
+is_shared_copy() {
+  case "$1" in
+    AGENTS.md) grep -q 'project-agnostic instructions for AI agents' AGENTS.md ;;
+    CLAUDE.md) [ "$(cat CLAUDE.md)" = "@AGENTS.md" ] ;;
+    COPYRIGHT.md) [ "$(head -n 1 COPYRIGHT.md)" = "# Rules for writing client-facing texts" ] ;;
+  esac
+}
 
-mv "$temporary_directory/AGENTS.md" ./AGENTS.md
-mv "$temporary_directory/CLAUDE.md" ./CLAUDE.md
-mv "$temporary_directory/COPYRIGHT.md" ./COPYRIGHT.md
+project_owned_files=""
+for shared_file in AGENTS.md CLAUDE.md COPYRIGHT.md; do
+  if [ -f "$shared_file" ] && ! is_shared_copy "$shared_file"; then
+    project_owned_files="$project_owned_files $shared_file"
+  fi
+done
 
-echo "Updated AGENTS.md, CLAUDE.md and COPYRIGHT.md in $(pwd)."
+if [ -n "$project_owned_files" ] && [ "${AGENTS_INIT_FORCE:-}" != 1 ]; then
+  echo "Error: these files are the project's own, not copies from agents-init:$project_owned_files" >&2
+  echo "Move their rules into PROJECT.md and run this again, or set AGENTS_INIT_FORCE=1 to replace them." >&2
+  exit 1
+fi
 
 linear_workflow_file=".agents/tools/linear-tasks.md"
 obsidian_workflow_file=".agents/tools/obsidian-tasks.md"
@@ -44,7 +55,8 @@ team_key=""
 workspace_id=""
 
 read_project_field() {
-  sed -n "s/^\*\*$1:\*\* \`\(.*\)\`\$/\1/p" PROJECT.md | head -n 1
+  awk '/^## Tasks$/ { in_section = 1; next } in_section && /^## / { exit } in_section { print }' PROJECT.md \
+    | sed -n "s/^\*\*$1:\*\* \`\(.*\)\`\$/\1/p" | head -n 1
 }
 
 require_project_field() {
@@ -77,6 +89,7 @@ render_tasks_section() {
       return line
     }
     /^## Tasks$/ { in_section = 1 }
+    in_section && /^## / && !/^## Tasks$/ { exit }
     in_section { print render($0) }
   ' "$1" > "$temporary_directory/tasks-section"
 
@@ -106,14 +119,24 @@ has_tasks_section() {
   [ -f PROJECT.md ] && grep -q '^## Tasks$' PROJECT.md
 }
 
+# Everything is downloaded and checked before the first file in the project changes.
+download AGENTS.md
+download CLAUDE.md
+download COPYRIGHT.md
+
+workflow_file=""
+workflow_template=""
+tasks_template=""
+tasks_summary=""
+
 if [ -f "$linear_workflow_file" ]; then
   if [ -f "$obsidian_workflow_file" ]; then
     echo "Warning: both linear-tasks.md and obsidian-tasks.md are present; refreshing the Linear workflow only." >&2
   fi
 
+  workflow_file=$linear_workflow_file
   download skills/init-linear-tasks/assets/linear-tasks.md
-  mv "$temporary_directory/linear-tasks.md" "$linear_workflow_file"
-  echo "Updated $linear_workflow_file."
+  workflow_template="$temporary_directory/linear-tasks.md"
 
   if has_tasks_section; then
     project_name=$(require_project_field "Linear project" init-linear-tasks)
@@ -123,21 +146,36 @@ if [ -f "$linear_workflow_file" ]; then
     workspace_id=$(require_project_field "Workspace id" init-linear-tasks)
 
     download skills/init-linear-tasks/assets/PROJECT.md
-    render_tasks_section "$temporary_directory/PROJECT.md"
-    echo "Updated the '## Tasks' section of PROJECT.md (Linear project: $project_name)."
+    tasks_template="$temporary_directory/PROJECT.md"
+    tasks_summary="Linear project: $project_name"
   fi
 elif [ -f "$obsidian_workflow_file" ]; then
+  workflow_file=$obsidian_workflow_file
   download skills/init-obsidian-tasks/assets/obsidian-tasks.md
-  mv "$temporary_directory/obsidian-tasks.md" "$obsidian_workflow_file"
-  echo "Updated $obsidian_workflow_file."
+  workflow_template="$temporary_directory/obsidian-tasks.md"
 
   if has_tasks_section; then
     project_name=$(require_project_field "Project name" init-obsidian-tasks)
 
     download skills/init-obsidian-tasks/assets/PROJECT.md
-    render_tasks_section "$temporary_directory/PROJECT.md"
-    echo "Updated the '## Tasks' section of PROJECT.md (project name: $project_name)."
+    tasks_template="$temporary_directory/PROJECT.md"
+    tasks_summary="project name: $project_name"
   fi
+fi
+
+mv "$temporary_directory/AGENTS.md" ./AGENTS.md
+mv "$temporary_directory/CLAUDE.md" ./CLAUDE.md
+mv "$temporary_directory/COPYRIGHT.md" ./COPYRIGHT.md
+echo "Updated AGENTS.md, CLAUDE.md and COPYRIGHT.md in $(pwd)."
+
+if [ -n "$workflow_file" ]; then
+  mv "$workflow_template" "$workflow_file"
+  echo "Updated $workflow_file."
+fi
+
+if [ -n "$tasks_template" ]; then
+  render_tasks_section "$tasks_template"
+  echo "Updated the '## Tasks' section of PROJECT.md ($tasks_summary)."
 fi
 
 update_command="curl -fsSL $repository_url/install.sh | sh"

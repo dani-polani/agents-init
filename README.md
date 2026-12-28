@@ -8,7 +8,7 @@ From the root of any target repository, run:
 curl -fsSL https://raw.githubusercontent.com/dani-polani/agents-init/main/install.sh | sh
 ```
 
-The command downloads the current `AGENTS.md`, `CLAUDE.md` and `COPYRIGHT.md` from this repository and replaces files with the same names in the target repository.
+The command downloads the current `AGENTS.md`, `CLAUDE.md` and `COPYRIGHT.md` from this repository and replaces files with the same names in the target repository. It changes nothing when one of those files is the project's own rather than an earlier copy from here: move that file's rules into `PROJECT.md` and run it again, or set `AGENTS_INIT_FORCE=1` to replace it. Every download finishes before the first file changes.
 
 If the target repository already uses a task workflow, the command also refreshes its workflow file and the `## Tasks` section of `PROJECT.md` from the matching templates, reading the project values back from the existing `**...:**` lines and leaving every other section of `PROJECT.md` alone.
 
