@@ -4,6 +4,23 @@ Use these cases to test an interpretation. The relevant standard comes from the 
 project and the human's instructions. Look for the strongest evidence that would change
 your conclusion.
 
+## When compliance hurts
+
+An instruction can be harmful even when the agent acted correctly. Trace what it
+changed in the decision, including cases that ended with a successful delivery.
+
+- A brief requires independent checks to run one at a time. Logs confirm sequential
+  submission. If the queue had capacity and delivery waited on those checks, consider
+  narrowing the rule to dependent checks. If the queue was saturated or another
+  dependency finished later, the schedule alone cannot establish a delivery delay.
+- A new target rewards fast acknowledgment. Replies arrive sooner but reviewers now
+  confirm receipt before checking the submitted revision. Compare missed defects and
+  owner interventions as well as response time. Revisit the target if it encouraged
+  premature sign-off.
+- A release check takes an hour and finds nothing this time. Check its intended failure
+  mode, exposure and previous catches before proposing an exception. One clean run
+  gives little evidence about the cost of removing the check.
+
 ## Green. What should another team repeat?
 
 Record the trigger, the action, the observed effect and the conditions for reuse. Preserve a

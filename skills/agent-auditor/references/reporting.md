@@ -11,6 +11,7 @@ Use `<audit-id>#F01` when referring to a finding in another audit.
 | Scope | Audit ID, creation time in UTC, project, period reviewed with timezone, tasks, sessions and revisions. Identify the sample, exclusions and unavailable sources. |
 | Decision for the human | State the highest-impact result, any immediate exposure and the specific choice needed. If none, say so briefly. |
 | Findings | Order by consequence. Include reusable successes. For each finding give the role, decision, applicable criterion, evidence, effect, confidence and what to repeat or change. Separate observed impact from plausible risk. |
+| Effects of rules | Identify material cases where compliance caused harm or created a trade-off. Cite the rule, the action it prompted, the observed cost or harm, the protection it provided and the alternative to test. If evidence is insufficient, identify the gap. |
 | Time and usage | Show the largest measured costs, the bottleneck and any unknowns. Include units, coverage, overlaps and the source of each estimate. |
 | Open questions | Identify material uncertainties and the smallest piece of evidence that would resolve each. |
 | Next actions | Link each proposal to a finding. Name who could act, the trade-off and an observable check for the next run. Prioritize changes that prevent recurrence. |

@@ -23,9 +23,12 @@ Keep a current fix separate from the historical assessment.
    cannot establish what a running session loaded or followed. Look for the relevant brief,
    explicit reread, observed behavior or a conflicting instruction. Report uncertainty.
 
-If a rule exists, decide whether the remaining gap is distribution, discovery, ambiguity
-or execution. If evidence shows the problem is fixed, record the fix and check its effect
-without requesting the same change again.
+Distinguish a distribution, discovery, interpretation or execution problem from
+harm caused by following the rule itself. Before recommending wider adoption, consider
+retaining the rule, narrowing its scope, replacing it or retiring it. Identify any
+protection the change must preserve. A proposal does not change the rule in force.
+If the problem is fixed, record the fix and check its effect without requesting
+the same change again.
 
 ## Route the smallest useful change
 
@@ -78,7 +81,9 @@ chat-only request, return the proposed entries without updating the archive.
 2. **Effect.** At the next requested follow-up, compare like cases after adoption against
    the baseline. Specify the sample, metric, measurement endpoints, adverse effects and
    success criterion. Report improved, unchanged, worse or insufficient evidence. Reopen
-   the recommendation if the failure recurs. Do not create a schedule or start test work.
+   the original ID if the failure recurs or the remedy causes new harm. Link the
+   conflicting evidence and propose an adjustment or reversal for owner review.
+   Do not create a schedule or start test work.
 
 ## Comparison helper
 

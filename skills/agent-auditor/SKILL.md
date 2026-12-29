@@ -48,7 +48,8 @@ For a fresh audit, apply the same process to actionable findings before reportin
    or time range. For a general request, start with the latest identifiable completed
    delegation and state that scope. If several projects could match, resolve that first.
    If a full review is impractical, inventory runs, sample ordinary successes as well as
-   costly or risky cases, and report the selection and denominator. Include decisions to
+   costly or risky cases, and report the selection and denominator. Include compliant
+   work where the outcome was poor or unexpectedly expensive. Include decisions to
    hold back work or prevent harm. Scan the orchestrator's handoffs for consequential
    exceptions outside the sample. Verify those within scope or label them as leads.
    Keep any extra cases separate from the original sample counts. Label ongoing work.
@@ -102,6 +103,23 @@ or reporting integrity. Record open questions separately. Missing evidence alone
 color. State impact and confidence separately from color. A costly mistake can be yellow.
 A blocked unauthorized attempt can be red even if nothing changed. Describe observable
 conduct without attributing intent. Avoid quotas, aggregate grades and personality labels.
+
+## Evaluate the rules themselves
+
+In every audit, check whether faithfully following a rule made the outcome worse.
+Include shared and local instructions, skills, templates, one-off briefs and changes
+recommended by earlier audits. Look for unnecessary work, missed defects, blocked
+decisions and incentives to optimize a recorded metric at the user's expense.
+
+- Identify the rule in force, its purpose and the evidence that it drove the action.
+  Separate literal compliance from a misreading, an outdated copy, conflicting guidance
+  or an extra constraint invented by an agent.
+- Trace the consequence. Compare with a feasible alternative under the same conditions.
+  Check what the rule protected and whether another constraint would have produced
+  the same outcome. Label uncertain causation as a hypothesis.
+- Assess the rule separately from the agent. Credit a timely objection or escalation.
+  Only criticize the agent for a distinct lapse they could reasonably have avoided.
+  Use [the examples](references/flags.md#when-compliance-hurts) for borderline cases.
 
 ## Account for time and resources
 
