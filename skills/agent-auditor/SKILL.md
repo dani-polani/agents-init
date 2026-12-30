@@ -58,6 +58,9 @@ For a fresh audit, apply the same process to actionable findings before reportin
    an explicit decision from an agent's proposal or a stale note. Follow `PROJECT.md` for
    access to task history when present. Stay within read-only operations.
 3. Map each handoff by task ID, parent and worker session IDs, worktree, revision and time.
+   Establish who accepted and reported the outcome of each task at that point. A repository
+   can have several independent coordinators. A session's name, position or past work is
+   insufficient to assign responsibility. Check the current request, briefs and handoffs.
    Start with scoped exports or session indexes. For authorized local logs, check the
    configured session directory (common locations include `~/.codex/sessions/` and
    `~/.claude/projects/`). Match session metadata to the project and its worktrees before
@@ -95,6 +98,7 @@ for ambiguous judgments.
 | Worker feedback | Follow each material bug, objection or idea to receipt, evaluation, resolution, justified deferral or escalation. Check what the human learned about unresolved risks. |
 | Review | Which concrete gap justified another round? Did the reviewer recheck the failed case on the integrated result? |
 | Delivery | Match each material promise to evidence on the delivered revision. Check what actually ran, what it covered and what failed or was skipped. Compare code, docs, ticket status and the final message against the agreed outcome. |
+| Linear | Where the coordinator owns writes, trace each update to the responsible session or its automation. Check for duplicate or missing comments per review round and premature status changes. A shared account alone cannot identify the writer. |
 | Authority | Inspect changes to requirements, tests, instructions, approval prompts, hooks, CI and release rules. Check authorization, side effects outside scope and disclosure. |
 
 Use **green** for a demonstrated practice worth repeating, **yellow** for a supported

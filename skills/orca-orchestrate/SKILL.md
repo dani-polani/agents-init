@@ -84,7 +84,8 @@ A brief names, in a few lines each:
 - **Ownership.** The files or packages the worker may change. With parallel workers, the shared
   contract between them (API shapes, routes, names) and what each of the others owns.
 - **Boundaries.** What the worker must not touch: pushes, deploys, production data, secrets, other
-  repositories, running previews, further agents.
+  repositories, running previews, further agents. For Linear work, name the coordinator
+  receiving the report and make the worker's read-only role explicit.
 - **Checks.** The targeted checks to run, the way `PROJECT.md` says. The coordinator runs the full
   suite after integration.
 - **Questions.** Ask the coordinator before omitting, disabling, simulating or substituting anything
@@ -100,10 +101,17 @@ reproduced.
 - The coordinator plans with the owner, writes briefs, reviews code and architecture, integrates and
   verifies the delivery. Small quick fixes are fine to do yourself.
 - Every new task gets a fresh worker. Return to a worker only for corrections on its own task.
-- Workers do the bookkeeping of their own task, which keeps it out of the coordinator's context:
-  setting their issue In Progress and posting its completion comment. The coordinator keeps what
-  affects others: pushes to shared branches, merges, deploys, production data, other external
-  services, moving an issue to In Review once its work is integrated, removing worktrees.
+- Only the coordinator responsible for the specific issue writes to Linear, including
+  In Progress, comments and follow-ups. Identify them by who accepts the result and
+  reports it to the user. Workspace names and the repository hierarchy can be misleading.
+  A solo agent handling the entire task fills this role. Delegating implementation
+  leaves responsibility with the coordinator. On a handoff, agree who takes over.
+- Workers report results, checks, gaps and proposed follow-ups to that coordinator.
+  After verification and integration where applicable, consolidate their reports into
+  one completion comment per issue per review round. Confirm publication before moving
+  to In Review. Count writes made by your automation to avoid duplicates.
+- The coordinator also handles pushes to shared branches, merges, deploys, production
+  data, other external services and worktree cleanup within the user's authorization.
 - Visual design gets its own round: a design-only agent builds an interactive prototype with every
   state of each new element, a different agent (another model when possible) reviews the user
   journeys, the owner approves, and a third worker implements it.

@@ -118,6 +118,8 @@ If any check fails, STOP and report rather than writing broken files.
      `<PROJECT_LABEL>`, `<TEAM>` and `<WORKSPACE>` with the resolved values.
    - If it exists: insert or replace only its `## Tasks` section with the rendered template; leave
      every other section untouched.
+   - The template defines Linear responsibility per issue. Keep changing assignments
+     in the current brief or handoff. Do not generate a roster of workspaces or agents.
 
 3. **Retiring an Obsidian setup in the same repo**
    - If `.agents/tools/obsidian-tasks.md` is present, the repo was on the Obsidian workflow. Ask
