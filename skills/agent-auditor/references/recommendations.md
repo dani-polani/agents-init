@@ -54,8 +54,11 @@ which targets already comply. Keep private project details out of shared changes
 - If shared work is needed, wait for the published revision before requesting downstream
   installation. A PR author cannot independently certify their own change. Respect the
   read-only boundaries in SKILL.md. Never merge or install into a project as auditor.
-- When asked to send, verify the current coordinator and project through the host's
-  supported directory. For Orca, read the installed CLI guide and its messages reference.
+- When asked to send, identify the coordinator for the specific work from the current
+  assignment and latest handoff. Verify the destination through the host's directory.
+  Never default to the main checkout or route by workspace name alone. Split a batch
+  if different coordinators are responsible for its issues. For Orca, read the installed
+  CLI guide and its messages reference.
   Use Orca mail. Never type in a terminal, wake an old worker or take over a workspace.
   If the destination is uncertain, retain the draft and ask the owner.
 - Send one project-scoped message per approved batch. Include IDs, relevant facts, the
