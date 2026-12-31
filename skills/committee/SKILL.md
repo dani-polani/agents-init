@@ -31,7 +31,7 @@ when the subject or scope is materially ambiguous.
 | consult | What would each model advise given the same facts? | Compare independent answers in one round. Include the main caveat. |
 | review | What breaks in this exact artifact or revision? | Verify findings against the artifact. Give severity, location, failure scenario and suggested correction. |
 | investigate | What caused this symptom? | Compare competing explanations, counterevidence and the next discriminating test. |
-| retrospective | What happened across the period and what should change? | Follow [the retrospective guide](references/retrospective.md). Include the project orchestrator's account when available. |
+| retrospective | What happened across the period and what should change? | Follow [the retrospective guide](references/retrospective.md). Include an isolated fork of the project orchestrator as a researcher when possible. |
 | deliberate | Which option best fits the stated constraints? | Compare options including doing nothing against shared criteria. Name the trade-off and what would change the decision. |
 
 ## Set up the run
@@ -48,7 +48,9 @@ when the subject or scope is materially ambiguous.
    `orca-orchestrate`. Use real sessions with access to the same pinned inputs. Elsewhere
    use supported multi-model delegation. Keep work read-only even when the launcher
    normally expects implementation. Track session IDs, collect results and release only
-   workers created for this run. Leave existing sessions intact.
+   workers created for this run. Leave existing sessions intact. Never contact
+   the working orchestrator without separate human permission. For retrospectives, prepare
+   its fork before round one. Outside retrospectives only include it on explicit request.
 4. Create a unique private directory outside the checkout, for example
    `~/.local/share/committee/<project>/<UTC-timestamp>/`. Record the brief in `brief.md`
    and the roster, phase, outstanding questions and artifact paths in `state.md`.
@@ -61,7 +63,9 @@ when the subject or scope is materially ambiguous.
 ### 1. Independent reports
 
 Give every auditor the same neutral brief, full scope and source pointers. Exclude the
-chair's preferred answer, agent history, role assignments and other reports. Let each
+chair's preferred answer, private session context, role assignments and other reports.
+The orchestrator fork retains its own project history. All participants may independently
+inspect relevant historical records within scope. Let each
 choose its methods. Launch in parallel where possible. Use this instruction with the brief:
 
 > Investigate the whole question independently. Work read-only. Return your evidence,
